@@ -1,7 +1,8 @@
 <?php
 // TSD-4RT | TVOJI_INICIJALI | 20.12.2026
 // proba.php — provjera C1 (iznosi s PDV-om) i pokus Razine 3 (varijabla izvan funkcije)
-require __DIR__ . "/logika.php";   // eur(), cijenaSPdv()
+require __DIR__ . "/logika.php";
+require_once __DIR__ . "/dijelovi/funkcije.php";   // formatirajCijenu(), cijenaSPdv()
 
 $usluge = [
     ["naziv" => "Procjena rizika",         "cijena" => 450],

@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . "/podaci/usluge.php"; ?>
+<?php require_once __DIR__ . "/dijelovi/funkcije.php"; require_once __DIR__ . "/podaci/usluge.php"; ?>
 <section class="section" id="usluge">
 <div class="container">
 <div class="section-heading reveal"><span class="badge">
@@ -18,7 +18,7 @@ Cyber sigurnost nije jedan proizvod. Potrebno je kombinirati tehnologiju, proces
 </div>
 <div class="cjenik-usluga reveal">
 <h3>Cjenik usluga</h3>
-<p>Cijene usluga bez PDV-a, iznos PDV-a (<?php echo PDV; ?> %) i ukupna cijena. Demo podaci.</p>
+<p>Cijene usluga bez PDV-a, iznos PDV-a (<?php echo PDV * 100; ?> %) i ukupna cijena. Demo podaci.</p>
 <div class="tablica-wrap">
 <table class="tablica-cjenik tablica-usluge">
 <thead><tr><th>Usluga</th><th>Opis</th><th class="broj">Bez PDV-a</th><th class="broj">PDV</th><th class="broj">Ukupno</th></tr></thead>
@@ -33,18 +33,18 @@ Cyber sigurnost nije jedan proizvod. Potrebno je kombinirati tehnologiju, proces
 <tr>
 <td><strong><?php echo htmlspecialchars($u["naziv"]); ?></strong></td>
 <td><?php echo htmlspecialchars($u["opis"]); ?></td>
-<td class="broj"><?php echo eur($u["cijena"]); ?></td>
-<td class="broj"><?php echo eur($pdvIznos); ?></td>
-<td class="broj"><?php echo eur($ukupno); ?></td>
+<td class="broj"><?php echo formatirajCijenu($u["cijena"]); ?></td>
+<td class="broj"><?php echo formatirajCijenu($pdvIznos); ?></td>
+<td class="broj"><?php echo formatirajCijenu($ukupno); ?></td>
 </tr>
 <?php endforeach; ?>
 </tbody></table>
 </div>
-<p class="zbroj-usluga">Zbroj ukupnih cijena: <strong><?php echo eur($zbrojUkupno); ?></strong> &middot; Broj usluga: <strong><?php echo count($usluge); ?></strong></p>
+<p class="zbroj-usluga">Zbroj ukupnih cijena: <strong><?php echo formatirajCijenu($zbrojUkupno); ?></strong> &middot; Broj usluga: <strong><?php echo count($usluge); ?></strong></p>
 </div>
 <div class="cjenik-odrzavanja reveal">
 <h3>Cjenik održavanja računala</h3>
-<p><?php echo eur(CIJENA_PO_RACUNALU); ?> po računalu mjesečno. Za <?php echo POPUST_OD_RACUNALA; ?> i više računala cijeli iznos umanjuje se za <?php echo POPUST_POSTOTAK; ?> %.</p>
+<p><?php echo formatirajCijenu(CIJENA_PO_RACUNALU); ?> po računalu mjesečno. Za <?php echo POPUST_OD_RACUNALA; ?> i više računala cijeli iznos umanjuje se za <?php echo POPUST_POSTOTAK; ?> %.</p>
 <table class="tablica-cjenik">
 <thead><tr><th>Broj računala</th><th>Mjesečno</th></tr></thead>
 <tbody>

@@ -1,7 +1,8 @@
 <?php
 // TSD-4RT | TVOJI_INICIJALI | 20.12.2026
 // vjezba8.php — Blok 8: nizovi i foreach (A, B)
-require __DIR__ . "/logika.php";   // za eur() i hrvatski zapis
+require __DIR__ . "/logika.php";
+require_once __DIR__ . "/dijelovi/funkcije.php";   // za formatirajCijenu() i hrvatski zapis
 ?>
 <!DOCTYPE html>
 <html lang="hr">
@@ -94,8 +95,8 @@ foreach ($usluge as $usluga) {
         $ispod500++;
     }
 }
-echo "<p>Zbroj svih cijena: " . eur($zbroj) . "</p>";
-echo "<p>Najskuplja usluga: " . $najskuplja["naziv"] . " (" . eur($najskuplja["cijena"]) . ")</p>";
+echo "<p>Zbroj svih cijena: " . formatirajCijenu($zbroj) . "</p>";
+echo "<p>Najskuplja usluga: " . $najskuplja["naziv"] . " (" . formatirajCijenu($najskuplja["cijena"]) . ")</p>";
 echo "<p>Usluga koje stoje manje od 500 €: " . $ispod500 . "</p>";
 ?>
 

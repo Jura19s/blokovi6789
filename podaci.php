@@ -9,8 +9,7 @@ const CIJENA_PO_RACUNALU = 12;  // € po računalu mjesečno
 const POPUST_POSTOTAK = 10;     // % popusta
 const POPUST_OD_RACUNALA = 20;  // popust od 20 računala
 
-// ===== PDV =====
-const PDV = 25;                 // % PDV-a (Hrvatska)
+// PDV je konstanta u dijelovi/funkcije.php
 
 // ===== Radno vrijeme (prikaz u tablici) =====
 $radnoVrijeme = [

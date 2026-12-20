@@ -1,4 +1,4 @@
-<?php require __DIR__ . "/logika.php"; ?>
+<?php require __DIR__ . "/logika.php"; require_once __DIR__ . "/dijelovi/funkcije.php"; ?>
 <!DOCTYPE html>
 <html lang="hr">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VektorSec | Informacijska sigurnost i cyber zaštita</title><meta name="description" content="VektorSec pruža profesionalne usluge informacijske sigurnosti, penetration testinga, sigurnosnih procjena, zaštite identiteta, cloud sigurnosti i edukacije zaposlenika." ><meta name="keywords" content="cyber security, informacijska sigurnost, penetration testing, phishing, cloud security, sigurnosna procjena, GDPR, Hrvatska" ><meta name="author" content="VektorSec"><meta property="og:title" content="VektorSec | Informacijska sigurnost"><meta property="og:description" content="Zaštitite poslovanje od modernih cyber prijetnji." ><meta property="og:type" content="website"><meta name="theme-color" content="#07111f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307111f'/%3E%3Cpath d='M50 12L82 25V47C82 68 69 83 50 90C31 83 18 68 18 47V25L50 12Z' fill='%2310b981'/%3E%3Cpath d='M50 27L68 34V48C68 60 60 69 50 74C40 69 32 60 32 48V34L50 27Z' fill='%2307111f'/%3E%3C/svg%3E" ><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" >
@@ -9,7 +9,7 @@ Preskoči na sadržaj </a>
 <?php $trenutnaStranica = "#home"; include "zaglavlje.php";?>
 <main id="main">
 <section class="hero" id="home">
-<div class="container hero-grid"> <div class="hero-content reveal"><span class="badge badge-dark"> ● Cyber sigurnost za moderno poslovanje </span> <h1>
+<div class="container hero-grid"> <div class="hero-content reveal"> <p class="pozdrav"><?php echo pozdravPremaSatu($sat); ?>!</p><span class="badge badge-dark"> ● Cyber sigurnost za moderno poslovanje </span> <h1>
 Vaše poslovanje. <br><span>Sigurnije.</span></h1><p> Pomažemo organizacijama prepoznati, smanjiti i kontrolirati cyber rizike prije nego što postanu ozbiljan poslovni problem. </p><div class="hero-buttons"><a href="#kontakt" class="btn btn-primary" > Zatražite sigurnosnu procjenu →
 </a><a href="#usluge" class="btn btn-outline" style="background:transparent;color:rgb(59, 59, 59);border-color:#42536a" > Istražite usluge
 </a></div><div class="hero-trust"><span> ✓ <strong>Stručan pristup</strong></span><span> ✓ <strong>Jasan izvještaj</strong></span><span> ✓ <strong>Praktične preporuke</strong></span></div></div> <div class="security-dashboard reveal">
@@ -25,7 +25,7 @@ Vaše poslovanje. <br><span>Sigurnije.</span></h1><p> Pomažemo organizacijama p
 </section>
 <section class="section" id="misljenja">
 <div class="container"> <div class="section-heading center reveal"><span class="badge">Mišljenja klijenata</span> <h2>Što kažu naši klijenti.</h2></div> <div class="grid misljenja-grid"> <?php foreach ($misljenja as $m): ?>
-<div class="misljenje-card reveal"> <div class="zvjezdice" aria-label="Ocjena <?php echo $m['ocjena']; ?> od 5"><?php zvjezdice($m['ocjena']); ?></div> <blockquote>„<?php echo $m['tekst']; ?>”</blockquote>
+<div class="misljenje-card reveal"> <div class="zvjezdice" aria-label="Ocjena <?php echo $m['ocjena']; ?> od 5"><?php echo zvjezdice($m['ocjena']); ?></div> <blockquote>„<?php echo $m['tekst']; ?>”</blockquote>
 <strong><?php echo $m['ime']; ?></strong><span><?php echo $m['tvrtka']; ?></span> </div> <?php endforeach; ?> </div>
 <p class="prosjek-ocjena reveal">Prosječna ocjena: <strong><?php echo prosjekOcjena($misljenja); ?></strong></p></div>
 </section>
