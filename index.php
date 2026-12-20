@@ -6,7 +6,7 @@
 </head>
 <body><a href="#main" style=" position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" onfocus=" this.style.left='20px';this.style.top='20px';this.style.width='auto';this.style.height='auto';this.style.padding='12px';this.style.background='#10b981';this.style.color='#07111f';this.style.zIndex='9999';" >
 Preskoči na sadržaj </a>
-<?php include "zaglavlje.php";?>
+<?php $trenutnaStranica = "#home"; include "zaglavlje.php";?>
 <main id="main">
 <section class="hero" id="home">
 <div class="container hero-grid"> <div class="hero-content reveal"><span class="badge badge-dark"> ● Cyber sigurnost za moderno poslovanje </span> <h1>
@@ -26,7 +26,8 @@ Vaše poslovanje. <br><span>Sigurnije.</span></h1><p> Pomažemo organizacijama p
 <section class="section" id="misljenja">
 <div class="container"> <div class="section-heading center reveal"><span class="badge">Mišljenja klijenata</span> <h2>Što kažu naši klijenti.</h2></div> <div class="grid misljenja-grid"> <?php foreach ($misljenja as $m): ?>
 <div class="misljenje-card reveal"> <div class="zvjezdice" aria-label="Ocjena <?php echo $m['ocjena']; ?> od 5"><?php zvjezdice($m['ocjena']); ?></div> <blockquote>„<?php echo $m['tekst']; ?>”</blockquote>
-<strong><?php echo $m['ime']; ?></strong><span><?php echo $m['tvrtka']; ?></span> </div> <?php endforeach; ?> </div></div>
+<strong><?php echo $m['ime']; ?></strong><span><?php echo $m['tvrtka']; ?></span> </div> <?php endforeach; ?> </div>
+<p class="prosjek-ocjena reveal">Prosječna ocjena: <strong><?php echo prosjekOcjena($misljenja); ?></strong></p></div>
 </section>
 <?php include __DIR__ . "/usluge.php"; ?>
 <section class="section process-section" id="proces">
@@ -130,9 +131,9 @@ Ime i prezime * </label><input id="name" name="name" type="text" autocomplete="n
 </label><input id="company" name="company" type="text" autocomplete="organization" placeholder="Naziv tvrtke" ></div><div class="form-group"><label for="phone"> Telefon
 </label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+385..." ></div><div class="form-group"><label for="zaposlenici"> Broj zaposlenika </label><select id="zaposlenici" name="zaposlenici"><option value=""> Odaberite </option>
 <?php opcijeZaposlenika(); ?> </select></div><div class="form-group"><label for="godina_osnutka"> Godina osnutka vaše tvrtke </label><select id="godina_osnutka" name="godina_osnutka"><option value=""> Odaberite </option>
-<?php opcijeGodina(); ?> </select></div><div class="form-group full"><label for="service"> Zanimaju me </label><select id="service" name="service" ><option value=""> Odaberite uslugu </option><option> Penetration Testing
-</option><option> Security Assessment </option><option> Cloud Security </option><option> Identity Security </option><option> Phishing Awareness </option><option> Incident Response </option><option> Compliance & Governance </option><option> Drugo
-</option></select></div><div class="form-group full"><label for="message"> Poruka * </label><textarea id="message" name="message" placeholder="Opišite ukratko svoj izazov..." required ></textarea><span class="form-error" id="messageError" > Unesite poruku.
+<?php opcijeGodina(); ?> </select></div><div class="form-group full"><label for="service"> Zanima me usluga </label><?php require_once __DIR__ . "/podaci/usluge.php"; ?><select id="service" name="service" ><option value=""> Odaberite uslugu </option>
+<?php foreach ($usluge as $u): ?><option value="<?php echo htmlspecialchars($u["naziv"]); ?>"><?php echo htmlspecialchars($u["naziv"]); ?></option>
+<?php endforeach; ?><option value="Drugo"> Drugo </option></select></div><div class="form-group full"><label for="message"> Poruka * </label><textarea id="message" name="message" placeholder="Opišite ukratko svoj izazov..." required ></textarea><span class="form-error" id="messageError" > Unesite poruku.
 </span></div><div class="form-group full"><label style=" display:flex;gap:9px;align-items:flex-start;font-weight:500;" ><input id="consent" type="checkbox" required style="width:auto;margin-top:5px" ><span> Slažem se da se podaci koriste isključivo radi odgovora na moj upit. *
 </span></label></div><div class="form-group full"><button type="submit" class="btn btn-primary" > Pošalji upit → </button><div class="form-status" id="contactStatus" > Hvala! Ovo je demo obrazac. U produkciji potrebno je spojiti obrazac na backend ili servis za slanje e-mailova. </div></div></div>
 </form>

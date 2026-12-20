@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . "/podaci/usluge.php"; ?>
 <section class="section" id="usluge">
 <div class="container">
 <div class="section-heading reveal"><span class="badge">
@@ -9,11 +10,37 @@ Cyber sigurnost nije jedan proizvod. Potrebno je kombinirati tehnologiju, proces
 <div class="grid services-grid">
 <?php foreach ($usluge as $u): ?>
 <article class="service-card reveal"><div class="service-icon"><?php echo $u["ikona"]; ?></div>
-<h3><?php echo htmlspecialchars($u["naslov"]); ?></h3>
+<h3><?php echo htmlspecialchars($u["naziv"]); ?></h3>
 <p><?php echo htmlspecialchars($u["opis"]); ?></p>
 <ul><?php foreach ($u["stavke"] as $stavka): ?><li><?php echo htmlspecialchars($stavka); ?></li><?php endforeach; ?></ul>
 </article>
 <?php endforeach; ?>
+</div>
+<div class="cjenik-usluga reveal">
+<h3>Cjenik usluga</h3>
+<p>Cijene usluga bez PDV-a, iznos PDV-a (<?php echo PDV; ?> %) i ukupna cijena. Demo podaci.</p>
+<div class="tablica-wrap">
+<table class="tablica-cjenik tablica-usluge">
+<thead><tr><th>Usluga</th><th>Opis</th><th class="broj">Bez PDV-a</th><th class="broj">PDV</th><th class="broj">Ukupno</th></tr></thead>
+<tbody>
+<?php $zbrojUkupno = 0; ?>
+<?php foreach ($usluge as $u): ?>
+<?php
+    $ukupno = cijenaSPdv($u["cijena"]);
+    $pdvIznos = $ukupno - $u["cijena"];
+    $zbrojUkupno += $ukupno;
+?>
+<tr>
+<td><strong><?php echo htmlspecialchars($u["naziv"]); ?></strong></td>
+<td><?php echo htmlspecialchars($u["opis"]); ?></td>
+<td class="broj"><?php echo eur($u["cijena"]); ?></td>
+<td class="broj"><?php echo eur($pdvIznos); ?></td>
+<td class="broj"><?php echo eur($ukupno); ?></td>
+</tr>
+<?php endforeach; ?>
+</tbody></table>
+</div>
+<p class="zbroj-usluga">Zbroj ukupnih cijena: <strong><?php echo eur($zbrojUkupno); ?></strong> &middot; Broj usluga: <strong><?php echo count($usluge); ?></strong></p>
 </div>
 <div class="cjenik-odrzavanja reveal">
 <h3>Cjenik održavanja računala</h3>

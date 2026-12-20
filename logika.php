@@ -39,3 +39,16 @@ function opcijeZaposlenika() {
 function opcijeGodina() {
     for ($g = (int) date('Y'); $g >= 1990; $g--) { echo "<option value=\"$g\">$g</option>\n"; }
 }
+
+// ===== PDV =====
+// Vlastita funkcija: prima cijenu bez PDV-a, VRAĆA cijenu s PDV-om (return).
+function cijenaSPdv($cijena) {
+    return $cijena * (1 + PDV / 100);
+}
+
+// ===== Mišljenja klijenata =====
+// Prosjek ocjena iz niza nizova (array_column izvuče samo stupac "ocjena"); jedna decimala, hrvatski zapis.
+function prosjekOcjena($misljenja) {
+    $ocjene = array_column($misljenja, "ocjena");
+    return number_format(array_sum($ocjene) / count($ocjene), 1, ',', '.');
+}

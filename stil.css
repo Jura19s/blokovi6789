@@ -1531,3 +1531,44 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* ===== Zadatak: cjenik usluga s PDV-om, prosjek ocjena, aktivna poveznica ===== */
+.cjenik-usluga {
+  margin-top: 60px;
+}
+.cjenik-usluga h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+.cjenik-usluga > p {
+  color: var(--gray-500);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.tablica-wrap {
+  overflow-x: auto;
+}
+.tablica-usluge td,
+.tablica-usluge th {
+  vertical-align: top;
+  font-size: 14px;
+}
+.tablica-usluge td.broj,
+.tablica-usluge th.broj {
+  text-align: right;
+  white-space: nowrap;
+}
+.zbroj-usluga {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--gray-600);
+}
+.prosjek-ocjena {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--gray-600);
+}
+.nav-links a.aktivna {
+  color: var(--green-light);
+}
