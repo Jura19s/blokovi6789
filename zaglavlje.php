@@ -10,7 +10,7 @@ VektorSec
 </div>
 </a>
 <?php
-// TSD-4RT | TVOJI_INICIJALI | 13.10.2026
+// TSD-4RT | JF | 13.10.2026
 ?>
 <?php
 // Izbornik je niz: ključ = poveznica (kod jedne stranice sidro #...; kod više datoteka ime datoteke), vrijednost = tekst.

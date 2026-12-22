@@ -1,5 +1,5 @@
 <?php
-// TSD-4RT | TVOJI_INICIJALI | 20.12.2026
+// TSD-4RT | JF | 20.12.2026
 // vjezba8.php — Blok 8: nizovi i foreach (A, B)
 require __DIR__ . "/logika.php";
 require_once __DIR__ . "/dijelovi/funkcije.php";   // za formatirajCijenu() i hrvatski zapis
@@ -41,8 +41,9 @@ for ($i = 0; $i < count($dani); $i++) {
 
 <h3>Tablica vrijednosti</h3>
 <?php
-// ZAMIJENI ovaj niz nizom $brojevi iz tvog zadatka (ovdje je samo primjer).
-$brojevi = [5, 8, 12, 20, 3];
+$brojevi = [4, 8, 15, 16, 23];
+$brojevi[] = 42;
+$brojevi[1] = 9;
 ?>
 <table>
 <tr><th>Izraz</th><th>Vrijednost</th></tr>

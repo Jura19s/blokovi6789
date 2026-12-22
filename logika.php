@@ -16,21 +16,31 @@ if (jeOtvoreno($dan, $sat)) {
 
 // ===== Cjenik održavanja =====
 function redoviCjenika() {
+    $html = "";
     for ($n = 5; $n <= 50; $n += 5) {
         $iznos = $n * CIJENA_PO_RACUNALU;
         $imaPopust = $n >= POPUST_OD_RACUNALA;
         if ($imaPopust) { $iznos = $iznos * (1 - POPUST_POSTOTAK / 100); }
-        echo "<tr" . ($imaPopust ? ' class="popust"' : '') . "><td>$n</td><td>" . formatirajCijenu($iznos) . "</td></tr>\n";
+        $html .= "<tr" . ($imaPopust ? ' class="popust"' : '') . "><td>$n</td><td>" . formatirajCijenu($iznos) . "</td></tr>\n";
     }
+    return $html;
 }
 
 // ===== Izbornici u obrascu =====
 function opcijeZaposlenika() {
-    for ($i = 10; $i <= 200; $i += 10) { echo "<option value=\"$i\">$i</option>\n"; }
+    $html = "";
+    for ($i = 10; $i <= 200; $i += 10) {
+        $html .= "<option value=\"$i\">$i</option>\n";
+    }
+    return $html;
 }
 
 function opcijeGodina() {
-    for ($g = (int) date('Y'); $g >= 1990; $g--) { echo "<option value=\"$g\">$g</option>\n"; }
+    $html = "";
+    for ($g = (int) date('Y'); $g >= 1990; $g--) {
+        $html .= "<option value=\"$g\">$g</option>\n";
+    }
+    return $html;
 }
 
 // ===== Mišljenja klijenata =====

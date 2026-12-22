@@ -1,55 +1,35 @@
-<?php require_once __DIR__ . "/dijelovi/funkcije.php"; require_once __DIR__ . "/podaci/usluge.php"; ?>
-<section class="section" id="usluge">
-<div class="container">
-<div class="section-heading reveal"><span class="badge">
-Naše usluge </span>
-<h2>
-Sigurnost od infrastrukture do čovjeka.
-</h2><p>
-Cyber sigurnost nije jedan proizvod. Potrebno je kombinirati tehnologiju, procese, ljude i kontinuirano praćenje rizika. </p></div>
-<div class="grid services-grid">
-<?php foreach ($usluge as $u): ?>
-<article class="service-card reveal"><div class="service-icon"><?php echo $u["ikona"]; ?></div>
-<h3><?php echo htmlspecialchars($u["naziv"]); ?></h3>
-<p><?php echo htmlspecialchars($u["opis"]); ?></p>
-<ul><?php foreach ($u["stavke"] as $stavka): ?><li><?php echo htmlspecialchars($stavka); ?></li><?php endforeach; ?></ul>
-</article>
-<?php endforeach; ?>
-</div>
-<div class="cjenik-usluga reveal">
-<h3>Cjenik usluga</h3>
-<p>Cijene usluga bez PDV-a, iznos PDV-a (<?php echo PDV * 100; ?> %) i ukupna cijena. Demo podaci.</p>
-<div class="tablica-wrap">
-<table class="tablica-cjenik tablica-usluge">
-<thead><tr><th>Usluga</th><th>Opis</th><th class="broj">Bez PDV-a</th><th class="broj">PDV</th><th class="broj">Ukupno</th></tr></thead>
-<tbody>
-<?php $zbrojUkupno = 0; ?>
-<?php foreach ($usluge as $u): ?>
 <?php
-    $ukupno = cijenaSPdv($u["cijena"]);
-    $pdvIznos = $ukupno - $u["cijena"];
-    $zbrojUkupno += $ukupno;
-?>
-<tr>
-<td><strong><?php echo htmlspecialchars($u["naziv"]); ?></strong></td>
-<td><?php echo htmlspecialchars($u["opis"]); ?></td>
-<td class="broj"><?php echo formatirajCijenu($u["cijena"]); ?></td>
-<td class="broj"><?php echo formatirajCijenu($pdvIznos); ?></td>
-<td class="broj"><?php echo formatirajCijenu($ukupno); ?></td>
-</tr>
-<?php endforeach; ?>
-</tbody></table>
-</div>
-<p class="zbroj-usluga">Zbroj ukupnih cijena: <strong><?php echo formatirajCijenu($zbrojUkupno); ?></strong> &middot; Broj usluga: <strong><?php echo count($usluge); ?></strong></p>
-</div>
-<div class="cjenik-odrzavanja reveal">
-<h3>Cjenik održavanja računala</h3>
-<p><?php echo formatirajCijenu(CIJENA_PO_RACUNALU); ?> po računalu mjesečno. Za <?php echo POPUST_OD_RACUNALA; ?> i više računala cijeli iznos umanjuje se za <?php echo POPUST_POSTOTAK; ?> %.</p>
-<table class="tablica-cjenik">
-<thead><tr><th>Broj računala</th><th>Mjesečno</th></tr></thead>
-<tbody>
-<?php redoviCjenika(); ?>
-</tbody></table>
-</div>
-</div>
-</section>
+// TSD-4RT | JF | 20.12.2026
+// podaci/usluge.php — niz usluga na JEDNOM mjestu.
+// Uključuju ga (require_once) stranica Usluge i stranica Kontakt, pa promjena ovdje vrijedi svugdje.
+// cijena = cijena u € BEZ PDV-a (demo podaci)
+
+$usluge = [
+ ["ikona" => "⌁", "naziv" => "Penetration Testing", "cijena" => 2490,
+  "opis" => "Kontrolirano testiranje sustava kojim pokušavamo pronaći ranjivosti prije nego što ih pronađe netko s lošim namjerama.",
+  "stavke" => ["Web aplikacije", "API sustavi", "Vanjska infrastruktura", "Interna mreža", "Prioritizirani izvještaj"]],
+ ["ikona" => "◈", "naziv" => "Security Assessment", "cijena" => 1490,
+  "opis" => "Sveobuhvatna procjena razine sigurnosti organizacije i identifikacija područja koja zahtijevaju poboljšanje.",
+  "stavke" => ["Procjena infrastrukture", "Analiza procesa", "Risk assessment", "Security roadmap", "Management izvještaj"]],
+ ["ikona" => "◉", "naziv" => "Cloud Security", "cijena" => 990,
+  "opis" => "Pregled sigurnosne konfiguracije cloud infrastrukture i identiteta kako bi se smanjio rizik pogrešnih postavki.",
+  "stavke" => ["Cloud konfiguracija", "Identity & Access", "Storage sigurnost", "Logging", "Security baseline"]],
+ ["ikona" => "◎", "naziv" => "Identity Security", "cijena" => 790,
+  "opis" => "Zaštita korisničkih računa, privilegija i pristupa poslovnim sustavima.",
+  "stavke" => ["MFA procjena", "Privileged accounts", "Access review", "Password policy", "Least privilege"]],
+ ["ikona" => "◇", "naziv" => "Phishing Awareness", "cijena" => 450,
+  "opis" => "Edukacija zaposlenika i simulacije socijalnog inženjeringa usmjerene na podizanje svijesti.",
+  "stavke" => ["Awareness edukacija", "Phishing simulacije", "Izvještaji", "Preporuke", "Follow-up trening"]],
+ ["ikona" => "◌", "naziv" => "Incident Response", "cijena" => 1200,
+  "opis" => "Podrška organizaciji u razumijevanju i koordinaciji aktivnosti nakon sigurnosnog incidenta.",
+  "stavke" => ["Incident triage", "Analiza događaja", "Containment plan", "Lessons learned", "Preventivne mjere"]],
+ ["ikona" => "▣", "naziv" => "Security Monitoring", "cijena" => 600,
+  "opis" => "Kontinuirano praćenje sigurnosnih događaja i definiranje postupaka za reagiranje na rizike.",
+  "stavke" => ["Log monitoring", "Alerting", "Incident escalation", "Security reporting", "KPI dashboard"]],
+ ["ikona" => "§", "naziv" => "Compliance & Governance", "cijena" => 1100,
+  "opis" => "Pomoć u uspostavljanju sigurnosnih politika, kontrola i dokumentacije.",
+  "stavke" => ["Security policies", "Risk register", "Kontrole", "Audit readiness", "Governance model"]],
+ ["ikona" => "✦", "naziv" => "Security Training", "cijena" => 300,
+  "opis" => "Praktične edukacije za zaposlenike, IT timove i management.",
+  "stavke" => ["Cyber hygiene", "Secure development", "Incident awareness", "Management briefing", "Custom workshops"]],
+];

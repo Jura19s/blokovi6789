@@ -1,5 +1,5 @@
 <?php
-// TSD-4RT | TVOJI_INICIJALI | 20.12.2026
+// TSD-4RT | JF | 20.12.2026
 // vjezba9.php — Blok 9: vlastite funkcije (A, B, C2 provjera, razine 2 i 3)
 require_once __DIR__ . "/dijelovi/funkcije.php";
 require_once __DIR__ . "/podaci/usluge.php";      // niz $usluge (podaci/usluge.php)
@@ -9,7 +9,7 @@ function kvadrat($broj) {
     return $broj * $broj;
 }
 
-// ===== A2: ZAMIJENI ovim funkcijama a() i b() iz svog zadatka (ovdje je samo primjer) =====
+// ===== A2 =====
 function a($x) { echo $x * 2; }       // ispisuje, ne vraća ništa (null)
 function b($x) { return $x * 2; }     // vraća vrijednost
 
@@ -27,7 +27,7 @@ function trajanje($minute) {
     return $sati . " h " . $ostatak . " min";
 }
 
-// ===== B2: ZAMIJENI svojom funkcijom iz zadatka (ovdje je samo primjer) =====
+// ===== B2 =====
 function povecaj($brojac) {
     $brojac++;
     return $brojac;
@@ -55,7 +55,6 @@ function povecaj($brojac) {
 <p>formatirajCijenu(1234.5) = <?php echo formatirajCijenu(1234.5); ?></p>
 
 <h2>A2 — echo ili return</h2>
-<p>Funkcije a() i b() ovdje su primjer; zamijeni ih svojima iz zadatka.</p>
 <table>
 <tr><th>Izraz</th><th>Rezultat</th></tr>
 <tr><td>b(5) + 1</td><td><?php echo b(5) + 1; ?></td></tr>
